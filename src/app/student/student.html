@@ -1,0 +1,148 @@
+<h2>Student CRUD</h2>
+
+<form (ngSubmit)="submit()">
+
+  <input
+    type="text"
+    placeholder="Student Name"
+    [(ngModel)]="student.student_name"
+    name="student_name"
+    required
+  />
+
+  <!-- ✅ City Input Instead of Dropdown -->
+  <input
+    type="text"
+    placeholder="City"
+    [(ngModel)]="student.city"
+    name="city"
+    required
+  />
+
+  <textarea
+    placeholder="Address"
+    [(ngModel)]="student.address"
+    name="address">
+  </textarea>
+
+  <input
+    type="date"
+    [(ngModel)]="student.birth_date"
+    name="birth_date"
+  />
+
+  <label class="checkbox-label">
+    <input
+      type="checkbox"
+      [(ngModel)]="student.is_active"
+      name="is_active"
+    />
+    Active
+  </label>
+
+  <div class="button-group">
+    <button type="submit">
+      {{ editIndex !== null ? 'Update' : 'Submit' }}
+    </button>
+
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+
+</form>
+
+<hr>
+
+<table *ngIf="students.length > 0">
+  <tr>
+    <th>Name</th>
+    <th>City</th>
+    <th>Address</th>
+    <th>Birth Date</th>
+    <th>Active</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let s of students; let i = index">
+    <td>{{ s.student_name }}</td>
+    <td>{{ s.city }}</td>
+    <td>{{ s.address }}</td>
+    <td>{{ s.birth_date }}</td>
+    <td>{{ s.is_active ? 'Yes' : 'No' }}</td>
+    <td>
+      <button class="edit-btn" (click)="edit(s, i)">Edit</button>
+      <button class="delete-btn" (click)="delete(i)">Delete</button>
+    </td>
+  </tr>
+</table>
+
+<!-- <h2>Student CRUD</h2>
+
+<form (ngSubmit)="submit()">
+
+  <input
+    type="text"
+    placeholder="Student Name"
+    [(ngModel)]="student.student_name"
+    name="name"
+    required
+  />
+
+  <select [(ngModel)]="student.city" name="city" required>
+    <option value="" disabled selected>Select City</option>
+    <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+  </select>
+
+  <textarea
+    placeholder="Address"
+    [(ngModel)]="student.address"
+    name="address">
+  </textarea>
+
+  <input
+    type="date"
+    [(ngModel)]="student.birth_date"
+    name="birth_date"
+  />
+
+  <label class="checkbox-label">
+    <input
+      type="checkbox"
+      [(ngModel)]="student.is_active"
+      name="is_active"
+    />
+    Active
+  </label>
+
+  <div class="button-group">
+    <button type="submit">
+      {{ editIndex !== null ? 'Update' : 'Submit' }}
+    </button>
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+
+</form>
+
+<hr>
+
+<table *ngIf="students.length > 0">
+  <tr>
+    <th>Name</th>
+    <th>City</th>
+    <th>Address</th>
+    <th>Birth Date</th>
+    <th>Active</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let s of students; let i = index">
+    <td>{{ s.student_name }}</td>
+    <td>{{ s.city }}</td>
+    <td>{{ s.address }}</td>
+    <td>{{ s.birth_date }}</td>
+    <td>{{ s.is_active ? 'Yes' : 'No' }}</td>
+    <td>
+      <button class="edit-btn" (click)="edit(s, i)">Edit</button>
+      <button class="delete-btn" (click)="delete(i)">Delete</button>
+    </td>
+  </tr>
+</table> -->
